@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#315ff4">
+  <meta name="description" content="Fiches de révision et QCM pour les modules Dynamique des systèmes financiers et Méthodologie.">
+  <title>StudyDesk — Révisions</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="course-data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="StudyDesk, accueil">
+      <span class="brand-mark" aria-hidden="true">📖</span>
+      <span>Study<span>Desk</span></span>
+    </a>
+    <nav class="module-tabs" aria-label="Modules">
+      <button class="module-tab is-active" data-module="dynamique">Dynamique</button>
+      <button class="module-tab" data-module="methodologie">Méthodologie</button>
+    </nav>
+    <button id="saved-toggle" class="saved-button" type="button" aria-pressed="false">
+      <span aria-hidden="true">♡</span> Favoris <span id="saved-count" class="count-badge">0</span>
+    </button>
+  </header>
+
+  <main class="page-shell">
+    <section class="course-hero" aria-labelledby="course-title">
+      <div class="hero-copy">
+        <p id="course-eyebrow" class="eyebrow">MODULE 1</p>
+        <h1 id="course-title">Dynamique des systèmes financiers</h1>
+        <p id="course-description" class="hero-description"></p>
+        <div class="progress-row">
+          <div class="progress-track" aria-label="Progression du module">
+            <span id="module-progress"></span>
+          </div>
+          <p id="progress-label"></p>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="art-orbit orbit-one"></span>
+        <span class="art-orbit orbit-two"></span>
+        <span class="art-coin coin-one">↗</span>
+        <span class="art-coin coin-two">₣</span>
+        <span class="art-building"></span>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <aside class="sidebar" aria-label="Documents du module">
+        <div class="sidebar-heading">
+          <div>
+            <p class="eyebrow">CONTENU DU COURS</p>
+            <h2 id="file-count"></h2>
+          </div>
+          <span class="sidebar-icon" aria-hidden="true">▤</span>
+        </div>
+        <label class="search-wrap">
+          <span aria-hidden="true">⌕</span>
+          <input id="file-search" type="search" placeholder="Rechercher un fichier..." autocomplete="off">
+        </label>
+        <div id="file-list" class="file-list"></div>
+      </aside>
+
+      <section class="study-panel" aria-live="polite">
+        <div class="panel-toolbar">
+          <div class="mode-tabs" role="tablist" aria-label="Type de révision">
+            <button class="mode-tab is-active" data-mode="sheet" role="tab" aria-selected="true">Fiche de révision</button>
+            <button class="mode-tab" data-mode="quiz" role="tab" aria-selected="false">QCM</button>
+          </div>
+          <button id="bookmark-button" class="bookmark-button" type="button" aria-label="Ajouter aux favoris" aria-pressed="false">♡</button>
+        </div>
+        <div id="study-content"></div>
+      </section>
+    </div>
+    <footer class="site-footer">Fiches préparées à partir des documents fournis. Vérifie les formulations et les consignes de ton cours avant l’examen.</footer>
+  </main>
+</body>
+</html>
