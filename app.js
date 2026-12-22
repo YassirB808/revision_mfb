@@ -16,6 +16,11 @@
   let favoritesOnly = false;
   let scores = JSON.parse(localStorage.getItem(progressStoreKey) || "{}");
   let bookmarks = JSON.parse(localStorage.getItem(bookmarksStoreKey) || "[]");
+  const validFileIds = new Set(Object.values(modules).flatMap((course) => course.files.map((file) => file.id)));
+  scores = Object.fromEntries(Object.entries(scores).filter(([id]) => validFileIds.has(id)));
+  bookmarks = bookmarks.filter((id) => validFileIds.has(id));
+  localStorage.setItem(progressStoreKey, JSON.stringify(scores));
+  localStorage.setItem(bookmarksStoreKey, JSON.stringify(bookmarks));
 
   const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (character) => ({
     "&": "&amp;",
@@ -87,7 +92,7 @@
       <span class="content-tag">Fiche de révision</span>
       <span>${escapeHTML(currentCourse().title)}</span>
       <span>·</span><span>${file.quiz.length} questions de QCM</span>
-      <span class="source-name">Fichier : ${escapeHTML(file.source)}</span>
+      <span class="source-name">Fichier : ${escapeHTML(file.source)}${file.sourcePages ? ` · p. ${escapeHTML(file.sourcePages)}` : ""}</span>
     </div>
     <h2 class="study-title">${escapeHTML(file.title)}</h2>
     <p class="study-intro">${escapeHTML(file.intro)}</p>
@@ -115,7 +120,7 @@
       <span class="content-tag">QCM</span>
       <span>${escapeHTML(currentCourse().title)}</span>
       <span>·</span><span>${file.quiz.length} questions</span>
-      <span class="source-name">Fichier : ${escapeHTML(file.source)}</span>
+      <span class="source-name">Fichier : ${escapeHTML(file.source)}${file.sourcePages ? ` · p. ${escapeHTML(file.sourcePages)}` : ""}</span>
     </div>
     <div class="quiz-heading">
       <h2>${escapeHTML(file.title)} — QCM</h2>

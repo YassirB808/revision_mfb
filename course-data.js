@@ -3,74 +3,8 @@ const q = (question, options, answer, explanation) => ({ question, options, answ
 window.COURSE_DATA = {
   dynamique: {
     title: "Dynamique des systèmes financiers",
-    description: "Fiche d’examen et sujets de dissertation : repères, mécanismes financiers et plans à maîtriser.",
-    files: [{
-      id: "dynamique-modele",
-      title: "Dynamique des systèmes financiers I — Modèle de dissertation",
-      source: "Modele_dissertation_DSFI (1).pdf",
-      file: "dynamique/Modele_dissertation_DSFI (1).pdf",
-      intro: "Le document fournit une trame de dissertation et dix sujets de cours. Utilise les définitions ci-dessous pour comprendre les notions mobilisées, puis complète chaque plan avec les exemples et les données vus en cours.",
-      notice: "Le PDF est une trame d’examen, pas le cours complet : il ne donne ni les développements ni les exemples chiffrés des dix sujets. Cette fiche explicite les notions générales nécessaires pour travailler le plan; ajoute les faits précis du cours, surtout pour le cas marocain.",
-      sections: [
-        { title: "Construire la dissertation", points: [
-          "Introduction : situer le sujet, définir la notion centrale, présenter la tension ou la limite, formuler une problématique et annoncer deux axes.",
-          "Partie I : avancer un mécanisme, l’expliquer, puis l’illustrer par un exemple bancaire, boursier ou monétaire pertinent.",
-          "Transition : résumer ce que le premier axe établit et faire apparaître la limite ou la question qui justifie la seconde partie.",
-          "Partie II : analyser une limite, une évolution ou une différence; conclure par une condition de réussite.",
-          "Conclusion : répondre directement à la problématique, rappeler l’apport des deux axes et nommer la priorité concrète pour le Maroc.",
-          "Les parenthèses de la trame sont des espaces à remplacer par tes idées; retire-les ensuite et ne récite pas les indications de rédaction."
-        ]},
-        { title: "Les dix sujets du document", points: [
-          "Finance et croissance : opposer le financement de projets productifs au risque d’un excès de crédit.",
-          "Intermédiaires financiers : expliquer la surveillance des prêts, puis examiner le risque de panique.",
-          "Banques et marchés : comparer leurs avantages et leurs limites, puis expliquer leur complémentarité.",
-          "Marchés de capitaux : présenter l’émission de titres et le rôle de leur revente.",
-          "Monnaie : relier la création monétaire au crédit et au rôle de Bank Al-Maghrib.",
-          "Libéralisation : comparer le crédit encadré aux effets et aux risques de l’assouplissement.",
-          "Banques marocaines : traiter les réformes puis la concentration bancaire.",
-          "Bourse de Casablanca : relier sa modernisation à l’accès des entreprises au financement.",
-          "Inclusion financière : distinguer l’accès à un compte de son usage réel.",
-          "Développement financier : articuler profondeur, accès, efficience et stabilité."
-        ]},
-        { title: "Méthode d’analyse", points: [
-          "Pour chaque mécanisme, nomme l’acteur, l’action, la conséquence directe et le lien avec la question.",
-          "Pour chaque limite, identifie qui supporte le risque, dans quelles circonstances, et quelle règle ou institution peut l’atténuer.",
-          "Un bon exemple ne remplace pas l’argument : explique ce qu’il démontre et ses limites.",
-          "Évite les affirmations absolues : le crédit, la libéralisation ou la modernisation peuvent produire des effets différents selon les conditions."
-        ]}
-      ],
-      definitions: [
-        ["Système financier", "Ensemble des institutions, marchés, instruments et règles qui organisent l’épargne, le financement et les paiements."],
-        ["Intermédiation financière", "Mise en relation des épargnants et des emprunteurs par un intermédiaire, notamment une banque, qui transforme et surveille les financements."],
-        ["Marché de capitaux", "Marché où des agents obtiennent ou placent des financements à moyen ou long terme, notamment par l’émission de titres."],
-        ["Crédit", "Mise à disposition de fonds aujourd’hui contre un remboursement futur, généralement avec intérêts et selon des conditions convenues."],
-        ["Création monétaire par le crédit", "Lorsqu’une banque accorde un prêt, elle inscrit simultanément un dépôt au bénéfice de l’emprunteur; le remboursement du principal réduit cette monnaie scripturale."],
-        ["Inclusion financière", "Possibilité d’accéder à des services financiers adaptés et de les utiliser réellement à un coût raisonnable."],
-        ["Profondeur financière", "Importance des marchés et des financements relativement à la taille de l’économie; elle ne garantit à elle seule ni un accès équitable ni la stabilité."],
-        ["Efficience financière", "Capacité du système à orienter les ressources vers des usages utiles, avec des coûts et une information maîtrisés."],
-        ["Stabilité financière", "Capacité du système à assurer ses fonctions essentielles malgré des chocs, sans crise généralisée des institutions ou des marchés."],
-        ["Concentration bancaire", "Part importante de l’activité détenue par un petit nombre de banques; elle peut accompagner des économies d’échelle, mais aussi réduire la concurrence."],
-        ["Liquidité d’un titre", "Possibilité de l’acheter ou le revendre rapidement sans variation excessive de son prix."],
-        ["Bank Al-Maghrib", "Banque centrale du Maroc; elle conduit la politique monétaire et contribue à la régulation et à la stabilité du système bancaire."]
-      ],
-      quiz: [
-        q("Quelle est la fonction générale du système financier décrite dans la trame ?", ["Organiser uniquement les recettes fiscales", "Permettre l’épargne, le financement et les paiements", "Fixer directement tous les prix", "Remplacer les entreprises dans la production"], 1, "Le document présente ces trois fonctions dans sa phrase d’ouverture."),
-        q("Dans le sujet « Finance et croissance », quelle tension le plan suggère-t-il ?", ["Projets productifs et excès de crédit", "Épargne publique et impôts", "Exportations et importations", "Inflation et chômage"], 0, "Le PDF propose explicitement « projets productifs → excès de crédit »."),
-        q("Quel est le rôle de l’intermédiaire financier dans un prêt ?", ["Garantir que l’emprunteur ne prendra aucun risque", "Évaluer et surveiller le financement, tout en transformant l’épargne en crédit", "Fixer les revenus des ménages", "Supprimer le besoin de remboursement"], 1, "L’intermédiaire met en relation des agents et contribue à surveiller le risque de crédit."),
-        q("Que distingue l’inclusion financière ?", ["L’accès à un compte et son usage réel", "Le profit et le chiffre d’affaires", "Le marché primaire et l’impôt", "Le taux nominal et le taux réel"], 0, "Posséder un compte ne prouve pas que les services soient utilisés ou adaptés."),
-        q("À quoi sert principalement l’émission de titres sur un marché de capitaux ?", ["À financer un émetteur en levant des fonds auprès des investisseurs", "À annuler les dettes publiques", "À remplacer la monnaie centrale", "À garantir la hausse du titre"], 0, "L’émission correspond à la mise en circulation initiale de titres pour obtenir du financement."),
-        q("Pourquoi le document mentionne-t-il la revente des titres ?", ["Elle permet au titre d’être échangé après son émission et concerne sa liquidité", "Elle efface les obligations de l’émetteur", "Elle transforme automatiquement une action en dépôt bancaire", "Elle fixe les taux d’imposition"], 0, "La possibilité de revente est un aspect du fonctionnement du marché secondaire et de la liquidité."),
-        q("Que fait une banque lorsqu’elle accorde un prêt bancaire classique ?", ["Elle crée généralement un dépôt correspondant au crédit inscrit", "Elle imprime des billets", "Elle transfère automatiquement des réserves à chaque citoyen", "Elle garantit que la dépense ne causera aucune inflation"], 0, "Le crédit bancaire crée habituellement un dépôt; cela ne signifie pas que les banques créent des billets ou prêtent sans contraintes."),
-        q("Quel est le rôle de Bank Al-Maghrib dans les thèmes de la fiche ?", ["La politique monétaire et la contribution à la stabilité financière", "L’administration de toutes les entreprises privées", "La fixation de chaque prix de détail", "La gestion des conseils communaux"], 0, "Le plan relie la monnaie créée par le crédit au rôle de la banque centrale."),
-        q("Pourquoi la libéralisation financière doit-elle être analysée avec ses limites ?", ["Parce qu’elle peut modifier l’offre de crédit, mais aussi accroître certains risques", "Parce qu’elle élimine toutes les banques", "Parce qu’elle rend les marchés toujours stables", "Parce qu’elle interdit les paiements"], 0, "Le sujet oppose le crédit encadré aux effets de la libéralisation; les résultats dépendent des conditions et de la supervision."),
-        q("Qu’évalue-t-on avec la profondeur financière ?", ["L’ampleur des financements et marchés relativement à l’économie", "Le nombre de billets en circulation dans un seul établissement", "La rentabilité de chaque ménage", "La durée de chaque emprunt"], 0, "La profondeur décrit une dimension de taille; elle ne prouve pas à elle seule l’accès, l’efficience ou la stabilité."),
-        q("Un système très profond est nécessairement stable et accessible à tous.", ["Vrai dans tous les cas", "Faux : profondeur, accès, efficience et stabilité sont des dimensions distinctes", "Vrai seulement si les banques sont nombreuses", "Impossible, car la profondeur mesure les prix"], 1, "Le dernier sujet demande précisément d’articuler ces dimensions sans les confondre."),
-        q("Quel plan respecte le mieux la trame d’examen ?", ["Une liste d’exemples sans problématique", "Un mécanisme expliqué puis une limite ou condition, avec réponse finale", "Une introduction sans définition et une conclusion sans réponse", "Deux parties qui répètent la même idée"], 1, "La trame exige une démonstration en deux axes et une réponse directe."),
-        q("La concentration bancaire peut-elle avoir à la fois des avantages et des risques ?", ["Non, elle est toujours bénéfique", "Oui : économies d’échelle possibles, mais concurrence potentiellement plus faible", "Non, elle signifie que les ménages possèdent les banques", "Oui, mais uniquement lorsqu’il n’y a pas de prêts"], 1, "La fiche doit présenter les deux côtés plutôt qu’affirmer un effet automatique."),
-        q("À quoi sert la transition entre les parties ?", ["À répéter mot pour mot l’introduction", "À faire le bilan du premier axe et introduire l’enjeu du second", "À ajouter une nouvelle définition sans rapport", "À remplacer la conclusion"], 1, "La transition relie les étapes du raisonnement."),
-        q("Que doit-on faire des passages entre parenthèses du modèle ?", ["Les apprendre comme des faits", "Les remplacer par ses idées et supprimer les parenthèses", "Les recopier sans les modifier", "Les déplacer dans la conclusion"], 1, "C’est l’instruction explicite de la fiche d’examen.")
-      ]
-    }]
+    description: "Dix exposés séparés : fiches de révision et QCM dédiés, avec la numérotation et les pages du PDF.",
+    files: []
   },
 
   methodologie: {
