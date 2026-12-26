@@ -189,8 +189,21 @@ h1 { max-width: 690px; margin: 0; font-size: clamp(28px, 4vw, 42px); letter-spac
 .point-list li::before { position: absolute; top: 8px; left: 3px; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); content: ""; }
 .definition-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .definition-card { border: 1px solid #e5eaf3; border-radius: 12px; padding: 13px 14px; background: #fbfcff; }
-.definition-card h4 { margin: 0 0 5px; color: var(--blue-dark); font-size: 13px; }
+.definition-card h3, .definition-card h4 { margin: 0 0 5px; color: var(--blue-dark); font-size: 13px; }
 .definition-card p { margin: 0; color: #4c5b73; font-size: 13px; line-height: 1.55; }
+.formula-grid { display: grid; gap: 12px; }
+.formula-card { border: 1px solid #e5eaf3; border-radius: 12px; padding: 15px; background: #fbfcff; }
+.formula-card h3 { margin: 0 0 9px; color: var(--blue-dark); font-size: 14px; }
+.formula-card code { display: block; overflow-wrap: anywhere; border-radius: 8px; padding: 10px 12px; background: #edf2ff; color: #203d8e; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13px; font-weight: 700; line-height: 1.6; }
+.formula-card p { margin: 9px 0 0; color: #4c5b73; font-size: 13px; line-height: 1.55; }
+.written-question-list { display: grid; gap: 11px; }
+.written-question { border: 1px solid #e4e9f2; border-radius: 13px; padding: 14px 16px; }
+.written-question summary { color: #1b2a46; font-size: 14px; font-weight: 700; line-height: 1.55; cursor: pointer; }
+.written-question summary:focus-visible { border-radius: 4px; }
+.written-answer { margin: 13px 0 0 31px; border-left: 3px solid #8bd2bb; padding: 2px 0 2px 13px; color: #34445f; font-size: 13px; line-height: 1.65; }
+.written-answer strong { color: var(--green); }
+.written-answer p { margin: 5px 0 0; }
+.mode-tab[hidden] { display: none; }
 .source-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; border: 1px solid #cbd7f4; border-radius: 9px; padding: 9px 12px; color: var(--blue-dark); font-size: 13px; font-weight: 700; text-decoration: none; }
 .source-link:hover { background: #f2f5ff; }
 

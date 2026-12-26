@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#315ff4">
-  <meta name="description" content="Fiches de révision et QCM pour les modules Dynamique des systèmes financiers et Méthodologie.">
+  <meta name="description" content="Fiches, questions, définitions, formules et QCM pour réviser plusieurs modules.">
   <title>StudyDesk — Révisions</title>
   <link rel="stylesheet" href="styles.css">
   <script defer src="course-data.js"></script>
   <script defer src="dynamique-data.js"></script>
+  <script defer src="theorie-data.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -20,6 +21,7 @@
     <nav class="module-tabs" aria-label="Modules">
       <button class="module-tab is-active" data-module="dynamique">Dynamique</button>
       <button class="module-tab" data-module="methodologie">Méthodologie</button>
+      <button class="module-tab" data-module="theorie">Théorie financière</button>
     </nav>
     <button id="saved-toggle" class="saved-button" type="button" aria-pressed="false">
       <span aria-hidden="true">♡</span> Favoris <span id="saved-count" class="count-badge">0</span>
@@ -68,6 +70,9 @@
         <div class="panel-toolbar">
           <div class="mode-tabs" role="tablist" aria-label="Type de révision">
             <button class="mode-tab is-active" data-mode="sheet" role="tab" aria-selected="true">Fiche de révision</button>
+            <button class="mode-tab" data-mode="questions" role="tab" aria-selected="false" hidden>Questions</button>
+            <button class="mode-tab" data-mode="definitions" role="tab" aria-selected="false" hidden>Définitions</button>
+            <button class="mode-tab" data-mode="formulas" role="tab" aria-selected="false" hidden>Formules</button>
             <button class="mode-tab" data-mode="quiz" role="tab" aria-selected="false">QCM</button>
           </div>
           <button id="bookmark-button" class="bookmark-button" type="button" aria-label="Ajouter aux favoris" aria-pressed="false">♡</button>

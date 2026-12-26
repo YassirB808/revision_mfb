@@ -80,13 +80,8 @@
       <h3>${escapeHTML(section.title)}</h3>
       <ul class="point-list">${section.points.map((point) => `<li>${escapeHTML(point)}</li>`).join("")}</ul>
     </section>`).join("");
-    const definitions = file.definitions?.length ? `<section class="sheet-section">
-      <h3>Définitions essentielles</h3>
-      <div class="definition-grid">${file.definitions.map(([term, definition]) => `<article class="definition-card">
-        <h4>${escapeHTML(term)}</h4><p>${escapeHTML(definition)}</p>
-      </article>`).join("")}</div>
-    </section>` : "";
     const notice = file.notice ? `<aside class="notice"><strong>À noter</strong><span>${escapeHTML(file.notice)}</span></aside>` : "";
+    const sourceLabel = file.file.toLocaleLowerCase("fr").endsWith(".pdf") ? "Ouvrir le PDF source" : "Ouvrir le support source";
 
     content.innerHTML = `<div class="content-meta">
       <span class="content-tag">Fiche de révision</span>
@@ -98,8 +93,33 @@
     <p class="study-intro">${escapeHTML(file.intro)}</p>
     ${notice}
     ${sections}
-    ${definitions}
-    <a class="source-link" href="${escapeHTML(file.file)}" target="_blank" rel="noopener">Ouvrir le PDF source <span aria-hidden="true">↗</span></a>`;
+    <a class="source-link" href="${escapeHTML(file.file)}" target="_blank" rel="noopener">${sourceLabel} <span aria-hidden="true">↗</span></a>`;
+  }
+
+  function renderDefinitions(file) {
+    content.innerHTML = `<div class="content-meta"><span class="content-tag">Définitions</span><span>${escapeHTML(file.title)}</span></div>
+      <h2 class="study-title">Les notions à connaître</h2>
+      <div class="definition-grid">${file.definitions.map(([term, definition]) => `<article class="definition-card">
+        <h3>${escapeHTML(term)}</h3><p>${escapeHTML(definition)}</p>
+      </article>`).join("")}</div>`;
+  }
+
+  function renderFormulas(file) {
+    content.innerHTML = `<div class="content-meta"><span class="content-tag">Formules</span><span>${escapeHTML(file.title)}</span></div>
+      <h2 class="study-title">Formules et mode d’emploi</h2>
+      <div class="formula-grid">${file.formulas.map(([name, formula, meaning]) => `<article class="formula-card">
+        <h3>${escapeHTML(name)}</h3><code>${escapeHTML(formula)}</code><p>${escapeHTML(meaning)}</p>
+      </article>`).join("")}</div>`;
+  }
+
+  function renderWrittenQuestions(file) {
+    content.innerHTML = `<div class="content-meta"><span class="content-tag">Entraînement rédactionnel</span><span>${escapeHTML(file.title)}</span></div>
+      <h2 class="study-title">Questions d’analyse et corrigés</h2>
+      <p class="study-intro">Essaie d’abord de poser le diagnostic et de justifier tes calculs; ouvre ensuite le corrigé pour comparer.</p>
+      <div class="written-question-list">${file.questions.map((item, index) => `<details class="written-question">
+        <summary><span class="question-number">${index + 1}</span>${escapeHTML(item.prompt)}</summary>
+        <div class="written-answer"><strong>Corrigé indicatif</strong><p>${escapeHTML(item.solution)}</p></div>
+      </details>`).join("")}</div>`;
   }
 
   function renderQuiz(file) {
@@ -194,13 +214,23 @@
     updateProgress();
     renderFileList();
     const file = currentFile();
-    if (activeMode === "sheet") renderSheet(file);
-    else renderQuiz(file);
+    const availableModes = new Set(["sheet", "quiz"]);
+    if (file.questions?.length) availableModes.add("questions");
+    if (file.definitions?.length) availableModes.add("definitions");
+    if (file.formulas?.length) availableModes.add("formulas");
+    if (!availableModes.has(activeMode)) activeMode = "sheet";
     modeButtons.forEach((button) => {
+      const available = availableModes.has(button.dataset.mode);
       const selected = button.dataset.mode === activeMode;
+      button.hidden = !available;
       button.classList.toggle("is-active", selected);
       button.setAttribute("aria-selected", String(selected));
     });
+    if (activeMode === "sheet") renderSheet(file);
+    else if (activeMode === "questions") renderWrittenQuestions(file);
+    else if (activeMode === "definitions") renderDefinitions(file);
+    else if (activeMode === "formulas") renderFormulas(file);
+    else renderQuiz(file);
     updateBookmarkButton();
   }
 
