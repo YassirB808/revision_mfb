@@ -185,7 +185,8 @@ window.COURSE_DATA.theorie = {
         ["theorie/WhatsApp Image 2026-12-26 at 15.53.42 (3).jpeg", "Calculs de rentabilité avant et après impôt"],
         ["theorie/WhatsApp Image 2026-12-26 at 15.53.42 (4).jpeg", "Notes sur la méthode algébrique"],
         ["theorie/WhatsApp Image 2026-12-26 at 15.53.43.jpeg", "Formules manuscrites de l’effet de levier"],
-        ["theorie/WhatsApp Image 2026-12-26 at 15.53.42 (5).jpeg", "Exercice comparatif et résultats"]
+        ["theorie/WhatsApp Image 2026-12-26 at 15.53.42 (5).jpeg", "Exercice comparatif et résultats"],
+        ["theorie/effect-de-masse.png", "Diapositive recadrée : effet de masse"]
       ]
     ),
     financeLesson(
