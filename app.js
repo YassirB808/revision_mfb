@@ -9,6 +9,11 @@
   const searchInput = document.getElementById("file-search");
   const progressStoreKey = "studydesk-qcm-scores-v1";
   const bookmarksStoreKey = "studydesk-bookmarks-v1";
+  const moduleLabels = {
+    dynamique: "MODULE 1",
+    methodologie: "MODULE 2",
+    theorie: "MODULE 3"
+  };
 
   let activeModule = "dynamique";
   let activeFile = modules[activeModule].files[0].id;
@@ -43,7 +48,7 @@
     document.getElementById("file-count").textContent = `${course.files.length} ${course.files.length > 1 ? "documents" : "document"}`;
     document.getElementById("course-title").textContent = course.title;
     document.getElementById("course-description").textContent = course.description;
-    document.getElementById("course-eyebrow").textContent = activeModule === "dynamique" ? "MODULE 1" : "MODULE 2";
+    document.getElementById("course-eyebrow").textContent = moduleLabels[activeModule];
     document.getElementById("saved-count").textContent = String(bookmarks.length);
     document.title = `${course.title} — StudyDesk`;
   }

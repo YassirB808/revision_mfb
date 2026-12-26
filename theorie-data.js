@@ -49,7 +49,7 @@ window.COURSE_DATA.theorie = {
       ],
       [
         ["CMPC sans impôt", "WACC = (E/V)Ke + (D/V)Kd", "V = E + D. Pondérer chaque coût par la part de marché correspondante."],
-        ["CMPC après impôt", "WACC = (E/V)Ke + (D/V)Kd(1 − T_c)", "Le facteur (1 − T_c) représente l’avantage fiscal théorique des intérêts déductibles."],
+        ["CMPC après impôt", "WACC = (E/V)Ke + (D/V)Kd(1 − T_c)", "Le facteur (1 − T_c) reflète la déduction des intérêts, si l’entreprise peut utiliser cette déduction sur un bénéfice imposable."],
         ["M&M I, sans impôt", "V_L = V_U", "Dans le modèle idéal, changer le financement ne change pas la valeur totale."],
         ["M&M II, sans impôt", "Ke = Ka + (D/E)(Ka − Kd)", "La hausse du levier augmente le rendement exigé des actionnaires si Ka > Kd."],
         ["M&M I, avec impôt", "V_L = V_U + T_cD", "Résultat simplifié pour une dette permanente; les coûts de détresse et limites fiscales sont omis."],
