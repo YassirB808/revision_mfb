@@ -68,7 +68,8 @@ window.COURSE_DATA.theorie = {
       ],
       "Les notes de cours présentent parfois le rendement comptable des fonds propres comme s’il s’agissait du Ke exigé par les investisseurs. Ce ne sont pas la même mesure. Dans M&M II standard, Ke ne baisse pas simplement parce que la dette est très élevée.",
       [
-        ["theorie/WhatsApp Image 2026-12-26 at 16.03.23 (1).jpeg", "Notes : WACC, CAPM, MEDAF et bêta"],
+        ["theorie/WhatsApp Image 2026-12-26 at 16.03.23 (1).jpeg", "Rappel manuscrit des sujets d’examen et des méthodes demandées"],
+        ["theorie/WhatsApp Image 2026-12-26 at 16.03.23 (2).jpeg", "Notes : WACC, CAPM, MEDAF et bêta"],
         ["theorie/WhatsApp Image 2026-12-26 at 15.53.42 (7).jpeg", "Notes : coûts de détresse, trade-off et WACC"]
       ]
     ),
@@ -247,6 +248,7 @@ window.COURSE_DATA.theorie = {
       ],
       "Les données Chipotle et L’Oréal sont celles décrites dans le diaporama fourni. Les chiffres prospectifs et ratios cités sont des éléments pédagogiques du support, pas une mise à jour des comptes des entreprises.",
       [
+        ["theorie/WhatsApp Image 2026-12-26 at 15.53.41 (1).jpeg", "Liste manuscrite des thèmes et questions de l’examen"],
         ["theorie/WhatsApp Image 2026-12-26 at 16.03.23.jpeg", "Rappel manuscrit des sujets d’interprétation"]
       ]
     ),
@@ -322,7 +324,7 @@ window.COURSE_DATA.theorie = {
       [
         ["theorie/WhatsApp Image 2026-12-26 at 15.53.42 (7).jpeg", "Notes manuscrites : PER, bêta et valorisation"],
         ["theorie/WhatsApp Image 2026-12-26 at 15.53.43 (1).jpeg", "Calculs de rendement, bêta et MEDAF"],
-        ["theorie/WhatsApp Image 2026-12-26 at 16.03.23 (3).jpeg", "Rappel des notions demandées : PER, Gordon-Shapiro et MEDAF"]
+        ["theorie/WhatsApp Image 2026-12-26 at 16.03.23 (3).jpeg", "Rappel manuscrit : PER, Gordon-Shapiro, MEDAF et taux d’actualisation"]
       ]
     )
   ]
