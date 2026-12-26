@@ -135,6 +135,17 @@
       </details>`).join("")}</div>`;
   }
 
+  function renderSourceImages(file) {
+    if (!file.images?.length) return "";
+    return `<section class="visual-sources">
+      <h3>Images du dossier utilisées</h3>
+      <div class="visual-source-grid">${file.images.map(([path, label]) => `<a class="visual-source-card" href="${escapeHTML(path)}" target="_blank" rel="noopener">
+        <img src="${escapeHTML(path)}" alt="${escapeHTML(label)}" loading="lazy">
+        <span>${escapeHTML(label)}</span>
+      </a>`).join("")}</div>
+    </section>`;
+  }
+
   function renderQuiz(file) {
     const prior = scores[file.id];
     const questions = file.quiz.map((item, index) => `<fieldset class="quiz-question" data-question="${index}">
@@ -244,6 +255,7 @@
     else if (activeMode === "definitions") renderDefinitions(file);
     else if (activeMode === "formulas") renderFormulas(file);
     else renderQuiz(file);
+    content.insertAdjacentHTML("beforeend", renderSourceImages(file));
     updateBookmarkButton();
   }
 

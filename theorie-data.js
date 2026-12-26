@@ -1,7 +1,7 @@
 const financeQuestion = (prompt, solution) => ({ prompt, solution });
 const financeQuiz = (question, options, answer, explanation) => ({ question, options, answer, explanation });
-const financeLesson = (id, title, source, file, sourcePages, intro, sections, definitions, formulas, questions, quiz, notice) => ({
-  id, title, source, file, sourcePages, intro, sections, definitions, formulas, questions, quiz, notice
+const financeLesson = (id, title, source, file, sourcePages, intro, sections, definitions, formulas, questions, quiz, notice, images = []) => ({
+  id, title, source, file, sourcePages, intro, sections, definitions, formulas, questions, quiz, notice, images
 });
 
 window.COURSE_DATA.theorie = {
@@ -66,7 +66,11 @@ window.COURSE_DATA.theorie = {
         financeQuiz("Quel facteur diminue le coût après impôt de la dette dans la formule du CMPC ?", ["(1 − T_c)", "(1 + T_c)", "D/E", "Le nombre d’actions"], 0, "Le coût fiscal effectif de la dette est Kd(1 − T_c) si les intérêts sont déductibles."),
         financeQuiz("Quel est le principe du trade-off ?", ["Éviter toute dette", "Équilibrer avantages de la dette et coûts attendus de détresse", "Maximiser le PER", "Remplacer le WACC par le TRI"], 1, "Le niveau soutenable met en balance bouclier fiscal, risques et flexibilité.")
       ],
-      "Les notes de cours présentent parfois le rendement comptable des fonds propres comme s’il s’agissait du Ke exigé par les investisseurs. Ce ne sont pas la même mesure. Dans M&M II standard, Ke ne baisse pas simplement parce que la dette est très élevée."
+      "Les notes de cours présentent parfois le rendement comptable des fonds propres comme s’il s’agissait du Ke exigé par les investisseurs. Ce ne sont pas la même mesure. Dans M&M II standard, Ke ne baisse pas simplement parce que la dette est très élevée.",
+      [
+        ["theorie/WhatsApp Image 2026-12-26 at 16.03.23 (1).jpeg", "Notes : WACC, CAPM, MEDAF et bêta"],
+        ["theorie/WhatsApp Image 2026-12-26 at 15.53.42 (7).jpeg", "Notes : coûts de détresse, trade-off et WACC"]
+      ]
     ),
     financeLesson(
       "mm-pizza",
@@ -115,7 +119,10 @@ window.COURSE_DATA.theorie = {
         financeQuiz("Quel WACC obtient-on après le calcul corrigé ?", ["6 %", "8 %", "10 %", "12 %"], 1, "50 % × 4 % + 50 % × 12 % = 8 %."),
         financeQuiz("Quelle conclusion M&M sans impôt illustre M&M Pizza ?", ["La dette réduit toujours le WACC", "La structure financière ne change pas le WACC sous les hypothèses idéales", "Le WACC égale toujours Kd", "Les actionnaires ne supportent aucun risque"], 1, "La hausse de Ke compense le financement par dette moins cher.")
       ],
-      "Le cas pédagogique suppose des pondérations de marché égales à 50/50 et aucun impôt. Ne transpose pas cette conclusion automatiquement à une entreprise réelle."
+      "Le cas pédagogique suppose des pondérations de marché égales à 50/50 et aucun impôt. Ne transpose pas cette conclusion automatiquement à une entreprise réelle.",
+      [
+        ["theorie/WhatsApp Image 2026-12-26 at 15.53.41.jpeg", "Notes manuscrites du cas M&M Pizza"]
+      ]
     ),
     financeLesson(
       "effet-levier",
@@ -171,7 +178,14 @@ window.COURSE_DATA.theorie = {
         financeQuiz("Quel ROE après impôt obtient B dans les chiffres des notes ?", ["10 %", "12,67 % environ", "15 %", "19 %"], 1, "7 600/60 000 ≈ 12,67 %."),
         financeQuiz("Que signifie un effet de levier négatif ?", ["La dette est gratuite", "Le coût de la dette dépasse le rendement économique retenu", "Le ROE devient toujours nul", "L’entreprise n’a pas d’actif"], 1, "Le différentiel devient négatif; le financement par dette pénalise le rendement des actionnaires.")
       ],
-      "Les notes photographiées arrondissent le ROE de B à 12,67 % après impôt et donnent 19 % avant impôt. Ces taux ne se contredisent pas : ils emploient des résultats différents. La formule algébrique doit être cohérente avec la définition de RA et le traitement fiscal."
+      "Les notes photographiées arrondissent le ROE de B à 12,67 % après impôt et donnent 19 % avant impôt. Ces taux ne se contredisent pas : ils emploient des résultats différents. La formule algébrique doit être cohérente avec la définition de RA et le traitement fiscal.",
+      [
+        ["theorie/WhatsApp Image 2026-12-26 at 15.53.42 (2).jpeg", "Comparaison comptable des entreprises A et B"],
+        ["theorie/WhatsApp Image 2026-12-26 at 15.53.42 (3).jpeg", "Calculs de rentabilité avant et après impôt"],
+        ["theorie/WhatsApp Image 2026-12-26 at 15.53.42 (4).jpeg", "Notes sur la méthode algébrique"],
+        ["theorie/WhatsApp Image 2026-12-26 at 15.53.43.jpeg", "Formules manuscrites de l’effet de levier"],
+        ["theorie/WhatsApp Image 2026-12-26 at 15.53.42 (5).jpeg", "Exercice comparatif et résultats"]
+      ]
     ),
     financeLesson(
       "cas-analyste",
@@ -231,7 +245,10 @@ window.COURSE_DATA.theorie = {
         financeQuiz("Que faut-il vérifier dans un LBO ?", ["Que les flux de l’entreprise peuvent soutenir intérêts et remboursements", "Que le prix d’achat est toujours maximal", "Que le levier ne change jamais", "Que les fonds propres sont nuls"], 0, "La dette d’acquisition doit rester remboursable dans des scénarios réalistes."),
         financeQuiz("Que faire si une donnée nécessaire au diagnostic manque ?", ["Inventer une valeur moyenne", "La signaler et demander ou poser une hypothèse explicite", "L’ignorer sans l’indiquer", "Conclure que le projet est rentable"], 1, "Une analyse professionnelle rend visibles les hypothèses et limites.")
       ],
-      "Les données Chipotle et L’Oréal sont celles décrites dans le diaporama fourni. Les chiffres prospectifs et ratios cités sont des éléments pédagogiques du support, pas une mise à jour des comptes des entreprises."
+      "Les données Chipotle et L’Oréal sont celles décrites dans le diaporama fourni. Les chiffres prospectifs et ratios cités sont des éléments pédagogiques du support, pas une mise à jour des comptes des entreprises.",
+      [
+        ["theorie/WhatsApp Image 2026-12-26 at 16.03.23.jpeg", "Rappel manuscrit des sujets d’interprétation"]
+      ]
     ),
     financeLesson(
       "valorisation-investissement",
@@ -301,7 +318,12 @@ window.COURSE_DATA.theorie = {
         financeQuiz("Quel critère mesure directement la valeur créée aujourd’hui au taux retenu ?", ["Payback simple", "PER", "VAN", "Nombre d’actions"], 2, "La VAN actualise les flux et soustrait l’investissement initial."),
         financeQuiz("Quand accepte-t-on en général un projet indépendant selon son TRI ?", ["Si TRI > taux requis", "Si TRI < taux requis", "Si le payback est infini", "Si le PER sectoriel est bas"], 0, "Pour un projet conventionnel indépendant, un TRI supérieur au taux requis est généralement acceptable.")
       ],
-      "Deux corrections de lecture sont importantes : 1) le tableau de dette du support affiche 10 000/15 000 = 0,0667, mais le quotient correct est 0,6667; les pondérations et le WACC de 12 % affichés confirment 66,67 %. 2) Pour Gordon-Shapiro, la forme cohérente est P0 = D1/(Ke − g), donc Ke = D1/P0 + g; le support donne aussi une formule « Ke = ROE + g » qui n’est pas la formule de Gordon-Shapiro. Dans le cas Action W, le calcul du diaporama suit sa convention D = 30 DH et obtient environ 20,4 %."
+      "Deux corrections de lecture sont importantes : 1) le tableau de dette du support affiche 10 000/15 000 = 0,0667, mais le quotient correct est 0,6667; les pondérations et le WACC de 12 % affichés confirment 66,67 %. 2) Pour Gordon-Shapiro, la forme cohérente est P0 = D1/(Ke − g), donc Ke = D1/P0 + g; le support donne aussi une formule « Ke = ROE + g » qui n’est pas la formule de Gordon-Shapiro. Dans le cas Action W, le calcul du diaporama suit sa convention D = 30 DH et obtient environ 20,4 %.",
+      [
+        ["theorie/WhatsApp Image 2026-12-26 at 15.53.42 (7).jpeg", "Notes manuscrites : PER, bêta et valorisation"],
+        ["theorie/WhatsApp Image 2026-12-26 at 15.53.43 (1).jpeg", "Calculs de rendement, bêta et MEDAF"],
+        ["theorie/WhatsApp Image 2026-12-26 at 16.03.23 (3).jpeg", "Rappel des notions demandées : PER, Gordon-Shapiro et MEDAF"]
+      ]
     )
   ]
 };
