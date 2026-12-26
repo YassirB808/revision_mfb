@@ -194,7 +194,24 @@ h1 { max-width: 690px; margin: 0; font-size: clamp(28px, 4vw, 42px); letter-spac
 .formula-grid { display: grid; gap: 12px; }
 .formula-card { border: 1px solid #e5eaf3; border-radius: 12px; padding: 15px; background: #fbfcff; }
 .formula-card h3 { margin: 0 0 9px; color: var(--blue-dark); font-size: 14px; }
-.formula-card code { display: block; overflow-wrap: anywhere; border-radius: 8px; padding: 10px 12px; background: #edf2ff; color: #203d8e; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13px; font-weight: 700; line-height: 1.6; }
+.formula-card code {
+  display: block;
+  overflow-wrap: anywhere;
+  border: 1px solid #e8dfc7;
+  border-radius: 5px;
+  padding: 9px 13px 10px 38px;
+  background-color: #fffdf6;
+  background-image:
+    linear-gradient(90deg, transparent 27px, rgba(197, 104, 104, .28) 27px, rgba(197, 104, 104, .28) 28px, transparent 28px),
+    repeating-linear-gradient(180deg, transparent 0 29px, rgba(82, 119, 170, .13) 29px 30px);
+  color: #24466f;
+  font-family: "Segoe Print", "Comic Sans MS", "Bradley Hand", cursive;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 2;
+  white-space: normal;
+}
+.formula-card code sub { font-size: .72em; line-height: 0; }
 .formula-card p { margin: 9px 0 0; color: #4c5b73; font-size: 13px; line-height: 1.55; }
 .written-question-list { display: grid; gap: 11px; }
 .written-question { border: 1px solid #e4e9f2; border-radius: 13px; padding: 14px 16px; }

@@ -104,11 +104,24 @@
       </article>`).join("")}</div>`;
   }
 
+  function formatFormula(formula) {
+    return escapeHTML(formula)
+      .replace(/_([A-Za-z0-9]+)/g, "<sub>$1</sub>")
+      .replace(/\bKe\b/g, "K<sub>e</sub>")
+      .replace(/\bKd\b/g, "K<sub>d</sub>")
+      .replace(/\bKa\b/g, "K<sub>a</sub>")
+      .replace(/\bRf\b/g, "R<sub>f</sub>")
+      .replace(/\bRm\b/g, "R<sub>m</sub>")
+      .replace(/\bD1\b/g, "D<sub>1</sub>")
+      .replace(/\bP0\b/g, "P<sub>0</sub>")
+      .replace(/\bI0\b/g, "I<sub>0</sub>");
+  }
+
   function renderFormulas(file) {
     content.innerHTML = `<div class="content-meta"><span class="content-tag">Formules</span><span>${escapeHTML(file.title)}</span></div>
       <h2 class="study-title">Formules et mode d’emploi</h2>
       <div class="formula-grid">${file.formulas.map(([name, formula, meaning]) => `<article class="formula-card">
-        <h3>${escapeHTML(name)}</h3><code>${escapeHTML(formula)}</code><p>${escapeHTML(meaning)}</p>
+        <h3>${escapeHTML(name)}</h3><code>${formatFormula(formula)}</code><p>${escapeHTML(meaning)}</p>
       </article>`).join("")}</div>`;
   }
 
